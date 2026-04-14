@@ -2,16 +2,16 @@
 Anthelion is a Nutch plugin for focused crawling of semantic data.
 The project is an open-source project released under the Apache License 2.0.
 
-Note: This project contains the complete Nutch 1.6 distribution. The plugin itself can be found in /src/plugin/parse-anth
+Note: This project contains the complete Nutch 1.6 distribution. The plugin itself can be found in /src/plugin/parse-anth.
 
 Table of Contents
 -----------------
-* [Nutch-Anthelion Plugin](#nutch-anthelion plugin)
-  * [Plugin Overview] (#plugin-overview)
-  * [Usage and Development] (#usage-and-development)
-  * [Some Results] (#some-results)
-  * [3rd Party Libraries] (#3rd-party-libraries)
-* [Anthelion](#anthelion) 
+* [Nutch-Anthelion Plugin](#nutch-anthelion-plugin)
+  * [Plugin Overview](#plugin-overview)
+  * [Usage and Development](#usage-and-development)
+  * [Some Results](#some-results)
+  * [3rd Party Libraries](#3rd-party-libraries)
+* [Anthelion](#anthelion)
 * [References](#references)
 
 Nutch-Anthelion Plugin
@@ -22,16 +22,16 @@ The plugin uses an online learning approach to predict data-rich web pages based
 
 To perform the focused crawling the plugin implements three extensions:
 
-1. **AnthelionScoringFilter** (implements the ScoringFilter interface): wraps around the Anthelion online classifier to classify newly discovered outlinks, as relevant or not. This extension gives score to each outlink, which is then used in the Generate stage, i.e., the URLs for the next fetch cycle are selected based on the score. This extension also pushes feedback to the classifier for the already parsed web pages. The online classifier can be configured and tuned (see [Usage and Development](#usage and development)).
+1. **AnthelionScoringFilter** (implements the ScoringFilter interface): wraps around the Anthelion online classifier to classify newly discovered outlinks, as relevant or not. This extension gives score to each outlink, which is then used in the Generate stage, i.e., the URLs for the next fetch cycle are selected based on the score. This extension also pushes feedback to the classifier for the already parsed web pages. The online classifier can be configured and tuned (see [Usage and Development](#usage-and-development)).
 
-2. **WdcParser** (implements the Parser interface): This extension parses the web page content and tries to extract semantic data. The parser is adaptation of an already existing Nutch parser plugin implemented in [2]. The parser is based on the [any23 library](https://any23.apache.org/) and is able to extract Microdata, Microformats and RDFa annotation from HTML. The extracted triples are stored in the *Content* field.
+2. **WdcParser** (implements the Parser interface): This extension parses the web page content and tries to extract semantic data. The parser is an adaptation of an already existing Nutch parser plugin implemented in [2]. The parser is based on the [any23 library](https://any23.apache.org/) and is able to extract Microdata, Microformats and RDFa annotation from HTML. The extracted triples are stored in the *Content* field.
 
 3. **TripleExtractor** (implements the IndexingFilter interface): This extension stores new fields to the index that can be later used for querying.
 
 An overview of the complete crawling process using the Anthelion plugin is given in the following figure.
 
 <p align="center">
-  <img src="https://github.com/yahoo/anthelion/blob/master/documentation/architecture.png?raw=true" alt="Anthelion Architecture"/>
+  <img src="documentation/architecture.png" alt="Anthelion Architecture"/>
 </p>
 
 
@@ -81,87 +81,17 @@ As mentioned in the beginning of the document this project contains the complete
 In order to evaluate the focused crawler we measure the precision of the crawled pages, i.e., the ratio of the number of crawled web pages that contain semantic data and the total number of crawled web pages.
 So far, we have evaluated using three different seeds sample, and several different configurations. An overview is given in the following table.
 
-<table border=0 cellpadding=0 cellspacing=0 width=532 style='border-collapse:
- collapse;table-layout:fixed;width:532pt'>
- <col width=65 style='width:65pt'>
- <col width=77 style='mso-width-source:userset;mso-width-alt:3285;width:77pt'>
- <col width=65 span=2 style='mso-width-source:userset;mso-width-alt:2773;
- width:65pt'>
- <col class=xl65535 width=65 style='mso-width-source:userset;mso-width-alt:
- 2773;width:65pt'>
- <col width=65 span=2 style='mso-width-source:userset;mso-width-alt:2773;
- width:65pt'>
- <col class=xl65535 width=65 style='mso-width-source:userset;mso-width-alt:
- 2773;width:65pt'>
- <tr height=15 style='height:15.0pt'>
-  <td rowspan=2 height=30 class=xl65 width=65 style='height:30.0pt;width:65pt'>#seeds</td>
-  <td rowspan=2 class=xl68 width=77 style='width:77pt'>nutch options</td>
-  <td colspan=3 class=xl65 width=195 style='border-left:none;width:195pt'>standard
-  scoring</td>
-  <td colspan=3 class=xl65 width=195 style='border-left:none;width:195pt'>anthelion
-  scoring</td>
- </tr>
- <tr height=15 style='height:15.0pt'>
-  <td height=15 class=xl66 style='height:15.0pt;border-top:none;border-left:
-  none'>#total pages</td>
-  <td class=xl66 style='border-top:none;border-left:none'>#sem pages</td>
-  <td class=xl67 style='border-top:none;border-left:none'>precision</td>
-  <td class=xl66 style='border-top:none;border-left:none'>#total pages</td>
-  <td class=xl66 style='border-top:none;border-left:none'>#sem pages</td>
-  <td class=xl67 style='border-top:none;border-left:none'>precision</td>
- </tr>
- <tr height=15 style='height:15.0pt'>
-  <td height=15 class=xl66 align=right style='height:15.0pt;border-top:none'>2</td>
-  <td class=xl69 style='border-top:none;border-left:none'>-depth 3 -topN 1<span
-  style='display:none'>5</span></td>
-  <td class=xl66 align=right style='border-top:none;border-left:none'>17</td>
-  <td class=xl66 align=right style='border-top:none;border-left:none'>2</td>
-  <td class=xl67 align=right style='border-top:none;border-left:none'>0.12</td>
-  <td class=xl66 align=right style='border-top:none;border-left:none'>22</td>
-  <td class=xl66 align=right style='border-top:none;border-left:none'>7</td>
-  <td class=xl67 align=right style='border-top:none;border-left:none'>0.32</td>
- </tr>
- <tr height=15 style='height:15.0pt'>
-  <td height=15 class=xl66 align=right style='height:15.0pt;border-top:none'>10</td>
-  <td class=xl69 style='border-top:none;border-left:none'>-depth 8 -topN 1<span
-  style='display:none'>5</span></td>
-  <td class=xl66 align=right style='border-top:none;border-left:none'>99</td>
-  <td class=xl66 align=right style='border-top:none;border-left:none'>2</td>
-  <td class=xl67 align=right style='border-top:none;border-left:none'>0.02</td>
-  <td class=xl66 align=right style='border-top:none;border-left:none'>49</td>
-  <td class=xl66 align=right style='border-top:none;border-left:none'>11</td>
-  <td class=xl67 align=right style='border-top:none;border-left:none'>0.22</td>
- </tr>
- <tr height=15 style='height:15.0pt'>
-  <td height=15 class=xl66 align=right style='height:15.0pt;border-top:none'>1000</td>
-  <td class=xl69 style='border-top:none;border-left:none'>-depth 4 -topN 1<span
-  style='display:none'>000</span></td>
-  <td class=xl66 align=right style='border-top:none;border-left:none'>3200</td>
-  <td class=xl66 align=right style='border-top:none;border-left:none'>212</td>
-  <td class=xl67 align=right style='border-top:none;border-left:none'>0.07</td>
-  <td class=xl66 align=right style='border-top:none;border-left:none'>2910</td>
-  <td class=xl66 align=right style='border-top:none;border-left:none'>1469</td>
-  <td class=xl67 align=right style='border-top:none;border-left:none'>0.50</td>
- </tr>
- <tr height=15 style='height:15.0pt'>
-  <td height=15 class=xl66 align=right style='height:15.0pt;border-top:none'>1000</td>
-  <td class=xl70 style='border-top:none;border-left:none'>
-  <meta charset=utf-8>
-  <span>-depth 5 -topN 2<span style='display:none'>000</span></span></td>
-  <td class=xl66 align=right style='border-top:none;border-left:none'>8240</td>
-  <td class=xl66 align=right style='border-top:none;border-left:none'>511</td>
-  <td class=xl67 align=right style='border-top:none;border-left:none'>0.06</td>
-  <td class=xl66 align=right style='border-top:none;border-left:none'>
-  <meta charset=utf-8>
-  <span>9781</span></td>
-  <td class=xl66 align=right style='border-top:none;border-left:none'>7587</td>
-  <td class=xl67 align=right style='border-top:none;border-left:none'>0.78</td>
- </tr>
-</table>
+| #seeds | nutch options | #total pages | #sem pages | precision | #total pages | #sem pages | precision |
+|--------|---------------|-------------|-----------|-----------|-------------|-----------|-----------|
+| | | **standard scoring** | | | **anthelion scoring** | | |
+| 2 | -depth 3 -topN 15 | 17 | 2 | 0.12 | 22 | 7 | 0.32 |
+| 10 | -depth 8 -topN 15 | 99 | 2 | 0.02 | 49 | 11 | 0.22 |
+| 1000 | -depth 4 -topN 1000 | 3200 | 212 | 0.07 | 2910 | 1469 | 0.50 |
+| 1000 | -depth 5 -topN 2000 | 8240 | 511 | 0.06 | 9781 | 7587 | 0.78 |
 
 The pairwise comparison is given in the following chart:
 <p align="center">
-  <img src="https://github.com/yahoo/anthelion/blob/master/documentation/results_chart.png?raw=true" alt="Architecture"/>
+  <img src="documentation/results_chart.png" alt="Results Chart"/>
 </p>
 
 ### 3rd Party Libraries
@@ -174,25 +104,23 @@ Here we summarize the tools used, their purpose, and the licenses under which th
 2. Apache Any23 1.2 (Apache License 2.0 - http://www.apache.org/licenses/LICENSE-2.0)
 	* Used for extraction of semantic annotation from HTML.
 	* https://any23.apache.org/
-	* More information about the 3rd party dependencies used in the any23 library can be found [here](https://any23.apache.org/)  
+	* More information about the 3rd party dependencies used in the any23 library can be found [here](https://any23.apache.org/)
 
 3. The classes com.yahoo.research.parsing.WdcParser and com.yahoo.research.parsing.FilterableTripleHandler are modified versions of existing Nutch plugins (Apache License 2.0 - http://www.apache.org/licenses/LICENSE-2.0)
 	* Used for parsing the crawled web pages
 	* Hellman et al. [2]; https://www.assembla.com/spaces/commondata/subversion/source/HEAD/extractorNutch
 
-4. For the libraries and tools used in Anthelion, please check the Anthelion [README file] (https://github.com/yahoo/anthelion/blob/master/anthelion/README.md). 
+4. For the libraries and tools used in Anthelion, please check the Anthelion [README file](https://github.com/yahoo/anthelion/blob/master/anthelion/README.md).
 
 Anthelion
 ---------
-For more details about the Anthelion project please check the Anthelion [README file] (https://github.com/yahoo/anthelion/blob/master/anthelion/README.md).
+For more details about the Anthelion project please check the Anthelion [README file](https://github.com/yahoo/anthelion/blob/master/anthelion/README.md).
 
 References
 ----------
 [1]. Meusel, Robert, Peter Mika, and Roi Blanco. "Focused Crawling for Structured Data." Proceedings of the 23rd ACM International Conference on Conference on Information and Knowledge Management. ACM, 2014.
 
 [2]. Hellmann, Sebastian, et al. "Knowledge Base Creation, Enrichment and Repair." Linked Open Data--Creating Knowledge Out of Interlinked Data. Springer International Publishing, 2014. 45-69.
-	
 
-
-###Troubleshooting
+### Troubleshooting
 (TODO)
